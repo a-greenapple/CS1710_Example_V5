@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barometer design example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">Why Young People Leave</span>
+  <span class="tag">Design example for the team, not yet in V4</span>
+</header>
+
+<!-- Right-side page navigator: small buttons, hover for what each page is, click to jump. Scrolling still works. -->
+<nav class="side-nav" id="side-nav" aria-label="Pages">
+  <button type="button" class="sn-arrow" id="sn-prev" aria-label="Previous page">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>
+  <ol id="sn-list"></ol>
+  <button type="button" class="sn-arrow" id="sn-next" aria-label="Next page">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+</nav>
+
+<main>
+  <!-- ========== PAGE 1: the people ========== -->
+  <section id="people" class="page page-people"
+           data-title="The people" data-ar="ناس" data-tr="nās" data-desc="Pick a country and watch who leaves">
+    <div class="wrap people-grid">
+      <div class="people-copy">
+        <p class="eyebrow">Arab Barometer Wave VIII · 2023–24</p>
+        <h1 id="people-title">71 of 100 young Tunisians have thought about leaving.</h1>
+        <p id="people-sub" class="lede">Each figure is one person aged 18–29. The orange ones have thought about emigrating, and they
+          walk out of the picture. Pick a country, switch the age group, or hover anyone in the crowd.</p>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Age group">
+            <button type="button" data-age="young" class="on" aria-pressed="true">Ages 18–29</button>
+            <button type="button" data-age="old" aria-pressed="false">Ages 50+</button>
+          </div>
+          <button type="button" id="replay" class="btn-ghost">Watch them go again</button>
+        </div>
+      </div>
+      <div class="crowd-stage" id="crowd-stage">
+        <img class="crowd-landmark is-on" id="crowd-lm-a" alt="">
+        <img class="crowd-landmark" id="crowd-lm-b" alt="">
+        <svg id="crowd" viewBox="0 0 760 360" preserveAspectRatio="xMidYMax meet" role="img"
+             aria-label="A crowd of 100 people; the orange ones walk away"></svg>
+        <p class="crowd-caption" id="crowd-caption"></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="chooser" id="chooser" role="radiogroup" aria-label="Choose a country"></div>
+      <p class="source">Q104 “Have you ever thought about emigrating?”, weighted, “don't know” removed. The small drawing on each
+        country fills up to the same share. Lebanon and Mauritania use placeholder sketches until the team adds drawings.</p>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 2: the big map ========== -->
+  <section id="map" class="page page-map"
+           data-title="The map" data-ar="خريطة" data-tr="kharīṭa" data-desc="Landmarks on the map, people walking out">
+    <div class="wrap map-head">
+      <div>
+        <p class="eyebrow">Where they are</p>
+        <h2>Eight countries, one landmark each</h2>
+        <p class="lede">Every walking figure stands for 2 in 100 people. Hover a landmark or a country for its numbers; click to pin it.</p>
+      </div>
+      <div class="seg measure-seg" role="group" aria-label="What the map shows"></div>
+    </div>
+    <div class="map-wide">
+      <div class="map-fig" id="map-fig"></div>
+      <aside class="detail" id="map-detail" aria-live="polite"></aside>
+    </div>
+    <div class="wrap">
+      <div class="map-legend" id="map-legend"></div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 3: the landmark skyline ========== -->
+  <section id="skyline" class="page page-skyline"
+           data-title="Landmark barometer" data-ar="مقياس" data-tr="miqyās" data-desc="Each landmark fills up to its share">
+    <div class="wrap">
+      <div class="map-head">
+        <div>
+          <p class="eyebrow">Compare countries</p>
+          <h2 id="sky-title">Each landmark fills up to its share</h2>
+          <p class="lede">The colour rises to the percentage: a building filled to the top would be 100%. They re-sort when you switch.</p>
+        </div>
+        <div class="seg measure-seg" role="group" aria-label="What the landmarks show"></div>
+      </div>
+      <div class="skyline" id="sky"></div>
+    </div>
+  </section>
+
+  <!-- ========== PAGE 4: what would change ========== -->
+  <section id="notes" class="page page-notes"
+           data-title="What changes in V4" data-ar="تغيير" data-tr="taghyīr" data-desc="The plan if the team likes this">
+    <div class="wrap notes">
+      <p class="eyebrow">If the team likes this example</p>
+      <h2>How it would go into V4</h2>
+      <ol class="steps">
+        <li><b>Opening.</b> The 100 dots become this walking crowd, with the country strip under it (<code>js/intro.js</code>).</li>
+        <li><b>Page navigator.</b> The small buttons on the right appear on every page, with the section name on hover.</li>
+        <li><b>Map story.</b> The map goes full width and taller than the charts. Landmark badges replace the number labels, and
+          walking figures replace the dots (<code>js/storymap.js</code>). The Arabic-word pages stay.</li>
+        <li><b>Landmark barometer.</b> A new view for “It isn't one country”, next to the dumbbell chart.</li>
+        <li><b>Drawings still needed.</b> Lebanon and Mauritania use placeholder sketches. Egypt was not surveyed in Wave VIII,
+          so the Giza drawing is not used for any number.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script src="js/lib/d3.min.js"></script>
+<script src="js/lib/topojson-client.min.js"></script>
+<script src="js/geo-embedded.js"></script>
+<script src="js/landmarks.js"></script>
+<script src="js/data.js"></script>
+<script src="js/lmfill.js"></script>
+<script src="js/crowd.js"></script>
+<script src="js/landmap.js"></script>
+<script src="js/skyline.js"></script>
+<script src="js/sidenav.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
